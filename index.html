@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beauty Center Mendoza | Tecnología Avanzada</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primario: #d4a373;
+            --primario-dark: #b88a5d;
+            --tech-blue: #2c3e50;
+            --secundario: #fefae0;
+            --texto: #2d2d2d;
+            --blanco: #ffffff;
+            --gris-suave: #f4f4f4;
+            --transicion: all 0.4s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        body { font-family: 'Montserrat', sans-serif; color: var(--texto); background-color: var(--blanco); line-height: 1.6; overflow-x: hidden; }
+
+        /* Header */
+        header { 
+            padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; 
+            background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(10px);
+            position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+        }
+        .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--primario); font-weight: bold; letter-spacing: 1px; }
+
+        /* Hero */
+        .hero {
+            height: 60vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('https://images.unsplash.com/photo-1560750588-73207b1ef5b8?auto=format&fit=crop&w=1400&q=80');
+            background-size: cover; background-position: center;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            color: white; text-align: center; padding: 20px;
+        }
+        .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 5vw, 4rem); margin-bottom: 10px; }
+
+        /* Servicios Grid */
+        .section-padding { padding: 80px 5%; max-width: 1200px; margin: 0 auto; }
+        .section-title { font-family: 'Playfair Display', serif; font-size: 2.2rem; text-align: center; margin-bottom: 40px; }
+
+        .grid-categorias { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .card-cat {
+            background: var(--blanco); border-radius: 20px; overflow: hidden; cursor: pointer;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05); transition: var(--transicion); border: 1px solid #eee;
+            position: relative;
+        }
+        .card-cat:hover { transform: translateY(-10px); border-color: var(--primario); }
+        .card-img-wrapper { height: 230px; overflow: hidden; position: relative; }
+        .card-img { width: 100%; height: 100%; object-fit: cover; transition: 0.6s; }
+        .card-cat:hover .card-img { transform: scale(1.1); }
+        .card-info { padding: 25px; text-align: center; }
+        .badge-tech { position: absolute; top: 15px; left: 15px; background: var(--tech-blue); color: white; padding: 4px 12px; border-radius: 20px; font-size: 0.7rem; font-weight: bold; z-index: 10; }
+
+        /* Contacto */
+        .contacto-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; margin-top: 40px; }
+        .mapa-container { border-radius: 25px; overflow: hidden; height: 350px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        iframe { width: 100%; height: 100%; border: none; }
+
+        /* Botones de Acción Estilo WhatsApp */
+        .btn-contacto-wpp {
+            display: inline-flex; align-items: center; gap: 10px;
+            background: #25d366; color: white; padding: 15px 25px; 
+            border-radius: 12px; text-decoration: none; font-weight: bold;
+            margin-top: 25px; transition: var(--transicion);
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+        }
+        .btn-contacto-wpp:hover { background: #1da851; transform: translateY(-3px); }
+
+        /* Botones Flotantes */
+        .social-float {
+            position: fixed; right: 25px; z-index: 1000; transition: 0.3s;
+            width: 60px; height: 60px; border-radius: 50%; display: flex; 
+            justify-content: center; align-items: center; font-size: 30px; 
+            color: white; box-shadow: 0 4px 15px rgba(0,0,0,0.2); text-decoration: none;
+        }
+        .social-float:hover { transform: scale(1.1); }
+        
+        .ig-float { bottom: 100px; background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
+        .wpp-float { bottom: 25px; background: #25d366; }
+
+        /* Modal */
+        .modal {
+            display: none; position: fixed; z-index: 2000; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.8); justify-content: center; align-items: center; backdrop-filter: blur(8px);
+        }
+        .modal-content {
+            background: white; width: 92%; max-width: 500px; border-radius: 30px;
+            padding: 40px; overflow-y: auto; max-height: 90vh; position: relative;
+        }
+        .close-modal { position: absolute; top: 20px; right: 25px; font-size: 30px; cursor: pointer; color: #999; }
+        .price-item { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px dashed #ddd; }
+
+        footer { padding: 40px; text-align: center; background: #fff; border-top: 1px solid #eee; font-size: 0.8rem; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">BEAUTY CENTER MZA</div>
+        <div style="font-size: 0.8rem; font-weight: 600;">LUJÁN DE CUYO</div>
+    </header>
+
+    <section class="hero">
+        <h1>Tecnología que Transforma</h1>
+        <p>Expertas en tratamientos estéticos de vanguardia</p>
+    </section>
+
+    <section class="section-padding">
+        <h2 class="section-title">Nuestros Servicios</h2>
+        <div class="grid-categorias">
+            <div class="card-cat" onclick="abrirServicio('exilis')">
+                <div class="card-img-wrapper">
+                    <div class="badge-tech">BTL INDUSTRIES</div>
+                    <img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&w=500" class="card-img">
+                </div>
+                <div class="card-info">
+                    <h3>Exilis Ultra 360º</h3>
+                    <p>Tensado y remodelación sin cirugía.</p>
+                    <strong style="color:var(--primario)">Ver Detalles</strong>
+                </div>
+            </div>
+
+            <div class="card-cat" onclick="abrirServicio('hifu')">
+                <div class="card-img-wrapper">
+                    <div class="badge-tech">22D TECHNOLOGY</div>
+                    <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=500" class="card-img">
+                </div>
+                <div class="card-info">
+                    <h3>Hifu 22D</h3>
+                    <p>Lifting profundo con ultrasonido.</p>
+                    <strong style="color:var(--primario)">Ver Detalles</strong>
+                </div>
+            </div>
+
+            <div class="card-cat" onclick="abrirServicio('laser')">
+                <div class="card-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1559599101-f09722fb4948?auto=format&fit=crop&w=500" class="card-img">
+                </div>
+                <div class="card-info">
+                    <h3>Depilación Láser</h3>
+                    <p>Piel suave y definitiva.</p>
+                    <strong style="color:var(--primario)">Ver Detalles</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" style="background: var(--gris-suave);">
+        <h2 class="section-title">Ubicación y Turnos</h2>
+        <div class="contacto-grid">
+            <div class="info">
+                <h3>Vení a conocernos</h3>
+                <p style="margin: 20px 0;"><i class="fas fa-map-marker-alt" style="color:var(--primario)"></i> Laprida 285, Luján de Cuyo, Mendoza</p>
+                <p><i class="fas fa-clock" style="color:var(--primario)"></i> Lunes a Viernes: 10:00 a 19:00hs</p>
+                <p style="margin-top:10px;"><i class="fab fa-whatsapp" style="color:var(--primario)"></i> +54 261 536-3333</p>
+                
+                <a href="https://wa.me/542615363333?text=Hola! Quiero consultar por un turno." class="btn-contacto-wpp">
+                    <i class="fab fa-whatsapp"></i> Consultar Turno por WhatsApp
+                </a>
+            </div>
+            <div class="mapa-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3345.5457007353!2d-68.8797!3d-33.03!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzPCsDAxJzQ4LjAiUyA2OMKwNTInNDYuOCJX!5e0!3m2!1ses!2sar!4v1700000000000"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <a href="https://www.instagram.com/beautycenter.mza/" class="social-float ig-float" target="_blank">
+        <i class="fab fa-instagram"></i>
+    </a>
+    <a href="https://wa.me/542615363333" class="social-float wpp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <div id="modalServicio" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="cerrarModal()">×</span>
+            <h2 id="tituloModal" style="font-family: 'Playfair Display', serif; color: var(--primario);"></h2>
+            <div id="descModal" style="margin: 20px 0; font-size: 0.9rem;"></div>
+            <div class="price-list" id="listaPrecios"></div>
+            <div id="tipContenido" style="background: var(--secundario); padding: 15px; border-radius: 15px; font-size: 0.85rem; margin-top: 20px; border: 1px solid var(--primario);"></div>
+            <a id="linkWA" href="" style="background: #25d366; color: white; text-decoration: none; display: flex; justify-content: center; align-items: center; gap: 10px; padding: 15px; border-radius: 12px; margin-top: 20px; font-weight: bold;">
+                <i class="fab fa-whatsapp"></i> Reservar este Servicio
+            </a>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 Beauty Center Mendoza | Luján de Cuyo</p>
+    </footer>
+
+    <script>
+        const servicios = {
+            'exilis': {
+                titulo: 'Exilis Ultra 360º',
+                desc: 'Combinación de Radiofrecuencia y Ultrasonido para tensado cutáneo y reducción de grasa localizada.',
+                precios: [{n: 'Facial / Papada', p: 'Promo'}, {n: 'Zonas Corporales', p: 'Promo'}],
+                tip: 'Tratamiento indoloro con resultados desde la primera sesión.',
+                wa: 'info sobre Exilis'
+            },
+            'hifu': {
+                titulo: 'Hifu 22D',
+                desc: 'Lifting sin cirugía que actúa en las capas profundas de la piel para regenerar colágeno.',
+                precios: [{n: 'Rostro Completo', p: 'Consultar'}, {n: 'Papada y Cuello', p: 'Consultar'}],
+                tip: 'Solo se realiza una sesión para ver resultados a largo plazo.',
+                wa: 'info sobre Hifu 22D'
+            },
+            'laser': {
+                titulo: 'Depilación Láser',
+                desc: 'Tecnología de depilación definitiva segura para todo el año y tipos de piel.',
+                precios: [{n: 'Cuerpo Completo', p: 'Promo'}, {n: 'Pack 3 Zonas', p: 'Promo'}],
+                tip: 'Prácticamente indoloro gracias a su cabezal frío.',
+                wa: 'info sobre Láser'
+            }
+        };
+
+        function abrirServicio(key) {
+            const s = servicios[key];
+            document.getElementById('tituloModal').innerText = s.titulo;
+            document.getElementById('descModal').innerHTML = s.desc;
+            let htmlPrecios = '';
+            s.precios.forEach(item => {
+                htmlPrecios += `<div class="price-item"><span>${item.n}</span><span>${item.p}</span></div>`;
+            });
+            document.getElementById('listaPrecios').innerHTML = htmlPrecios;
+            document.getElementById('tipContenido').innerHTML = `<strong>💡 Tip Beauty:</strong> ${s.tip}`;
+            document.getElementById('linkWA').href = `https://wa.me/542615363333?text=Hola! Quiero ${s.wa}`;
+            document.getElementById('modalServicio').style.display = 'flex';
+        }
+
+        function cerrarModal() { document.getElementById('modalServicio').style.display = 'none'; }
+        window.onclick = function(e) { if (e.target.className == 'modal') cerrarModal(); }
+    </script>
+</body>
+</html>
